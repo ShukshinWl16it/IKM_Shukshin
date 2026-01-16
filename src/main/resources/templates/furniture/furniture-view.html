@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="'Просмотр: ' + ${furniture.name}">Просмотр мебели</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="header-top">
+            <a th:href="@{/}" class="btn btn-home" title="На главную">🏡 Главная</a>
+            <h1>Просмотр мебели</h1>
+        </div>
+        <p class="subtitle">Детальная информация</p>
+    </header>
+
+    <!-- Сообщения -->
+    <div th:if="${successMessage}" class="alert alert-success">
+        <span th:text="${successMessage}"></span>
+    </div>
+    <div th:if="${errorMessage}" class="alert alert-error">
+        <span th:text="${errorMessage}"></span>
+    </div>
+
+    <div class="view-container">
+        <div class="album-card">
+            <div class="album-header">
+                <h2 th:text="${furniture.name}">Название мебели</h2>
+                <span class="genre-badge-large" th:text="${furniture.color}">Цвет</span>
+            </div>
+
+            <div class="album-details">
+                <div class="detail-row">
+                    <span class="detail-label">ID:</span>
+                    <span class="detail-value" th:text="${furniture.id}">1</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Название:</span>
+                    <span class="detail-value" th:text="${furniture.name}">Название мебели</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Категория:</span>
+                    <span class="detail-value" th:text="${furniture.category != null ? furniture.category.name : 'Без категории'}">
+                        Категория
+                    </span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Производитель:</span>
+                    <span class="detail-value" th:text="${furniture.company}">Производитель</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Цена:</span>
+                    <span class="detail-value" th:text="${#numbers.formatDecimal(furniture.price, 0, 'COMMA', 2, 'POINT') + ' руб.'}">
+                        25000.00 руб.
+                    </span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Цвет:</span>
+                    <span class="detail-value" th:text="${furniture.color}">Белый</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Гарантийный срок:</span>
+                    <span class="detail-value" th:text="${furniture.warrantyPeriod} + ' месяцев'">24 месяцев</span>
+                </div>
+
+                <!-- Поставщики (если есть) -->
+                <div class="detail-row" th:if="${furniture.suppliers != null and !furniture.suppliers.isEmpty()}">
+                    <span class="detail-label">Поставщики:</span>
+                    <div class="detail-value">
+                        <ul>
+                            <li th:each="supplier : ${furniture.suppliers}"
+                                th:text="${supplier.supplierName} + ' (' + ${supplier.contactPhone} + ')'">
+                                Поставщик
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="album-actions">
+                <a th:href="@{/furniture/edit/{id}(id=${furniture.id})}" class="btn btn-primary">
+                    Редактировать
+                </a>
+                <a th:href="@{/furniture/delete/{id}(id=${furniture.id})}"
+                   class="btn btn-delete"
+                   onclick="return confirm('Вы уверены, что хотите удалить эту мебель?')">
+                    Удалить
+                </a>
+                <a th:href="@{/furniture}" class="btn btn-secondary">
+                    Назад к списку
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

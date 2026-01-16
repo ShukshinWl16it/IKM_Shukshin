@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мебель</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="header-top">
+            <a th:href="@{/}" class="btn btn-home" title="На главную">🏠 Главная</a>
+            <h1>Каталог мебели</h1>
+        </div>
+        <p class="subtitle">Управление мебелью</p>
+    </header>
+
+    <!-- Сообщения -->
+    <div th:if="${successMessage}" class="alert alert-success">
+        <span th:text="${successMessage}"></span>
+    </div>
+    <div th:if="${errorMessage}" class="alert alert-error">
+        <span th:text="${errorMessage}"></span>
+    </div>
+
+    <!-- Панель поиска и добавления мебели -->
+    <div class="action-panel">
+        <form th:action="@{/furniture/search}" method="get" class="search-form">
+            <input type="text"
+                   name="searchQuery"
+                   th:value="${searchQuery}"
+                   placeholder="Введите поисковый запрос..."
+                   class="search-input">
+            <select name="searchType" class="search-select">
+                <option value="name" th:selected="${searchType == 'name'}">По названию</option>
+                <option value="company" th:selected="${searchType == 'company'}">По производителю</option>
+                <option value="color" th:selected="${searchType == 'color'}">По цвету</option>
+                <option value="category" th:selected="${searchType == 'category'}">По ID категории</option>
+            </select>
+            <button type="submit" class="btn btn-search">Найти</button>
+            <a th:href="@{/furniture}" class="btn btn-secondary">Сбросить</a>
+        </form>
+        <a th:href="@{/furniture/new}" class="btn btn-primary">+ Добавить мебель</a>
+    </div>
+
+    <!-- Информация о количестве -->
+    <div class="info-bar">
+        <span>Всего мебели: <strong th:text="${furnitureCount}">0</strong></span>
+        <span th:if="${searchQuery}">
+        | Поиск по
+        <strong th:switch="${searchType}">
+            <span th:case="'name'">названию</span>
+            <span th:case="'company'">производителю</span>
+            <span th:case="'color'">цвету</span>
+            <span th:case="*">ID категории</span>
+        </strong>
+        : "<strong th:text="${searchQuery}"></strong>"
+    </span>
+    </div>
+
+    <!-- Таблица мебели -->
+    <div class="table-container">
+        <table th:if="${furnitureCount > 0}">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Категория</th>
+                <th>Производитель</th>
+                <th>Цена</th>
+                <th>Цвет</th>
+                <th>Гарантия</th>
+                <th class="actions-column">Действия</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${furnitureList}">
+                <td th:text="${item.id}">1</td>
+                <td>
+                    <a th:href="@{/furniture/view/{id}(id=${item.id})}" class="album-link"
+                       th:text="${item.name}">Название мебели</a>
+                </td>
+                <td th:text="${item.category != null ? item.category.name : 'Без категории'}">
+                    Категория
+                </td>
+                <td th:text="${item.company}">Производитель</td>
+                <td th:text="${#numbers.formatDecimal(item.price, 0, 'COMMA', 2, 'POINT') + ' руб.'}">
+                    25000.00 руб.
+                </td>
+                <td><span class="genre-badge" th:text="${item.color}">Белый</span></td>
+                <td th:text="${item.warrantyPeriod} + ' мес.'">24 мес.</td>
+                <td class="actions">
+                    <a th:href="@{/furniture/view/{id}(id=${item.id})}"
+                       class="btn btn-small btn-view" title="Просмотр">Просмотр</a>
+                    <a th:href="@{/furniture/edit/{id}(id=${item.id})}"
+                       class="btn btn-small btn-edit" title="Редактировать">Изменить</a>
+                    <a th:href="@{/furniture/delete/{id}(id=${item.id})}"
+                       class="btn btn-small btn-delete"
+                       onclick="return confirm('Вы уверены, что хотите удалить эту мебель?')"
+                       title="Удалить">Удалить</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <!-- Сообщение если нет мебели -->
+        <div th:if="${furnitureCount == 0}" class="empty-state">
+            <div class="empty-icon">🛋️</div>
+            <h2 th:if="${searchQuery}">Мебель не найдена</h2>
+            <h2 th:unless="${searchQuery}">Мебели пока нет</h2>
+            <p th:if="${searchQuery}">Попробуйте изменить поисковый запрос</p>
+            <p th:unless="${searchQuery}">Начните добавлять мебель в ваш каталог</p>
+            <a th:href="@{/furniture/new}" class="btn btn-primary btn-large">Добавить мебель</a>
+            <a th:href="@{/}" class="btn btn-secondary btn-large" style="margin-top: 15px;">На главную</a>
+        </div>
+    </div>
+
+    <!-- Кнопка возврата на главную внизу страницы -->
+    <div class="bottom-navigation">
+        <a th:href="@{/}" class="btn btn-secondary">← На главную</a>
+    </div>
+</div>
+</body>
+</html>

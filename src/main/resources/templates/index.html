@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Фурнитура - Главная</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <style>
+        .hero-section {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 40px;
+        }
+        .hero-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        .hero-section p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        .dashboard-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e0e0e0;
+            /* Убраны переходы трансформации */
+            transition: box-shadow 0.2s ease;
+        }
+        .dashboard-card:hover {
+            /* Оставляем только тень при наведении, без движения */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            /* Убрано transform: translateY(-5px) */
+        }
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .card-description {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        .stats-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 40px 0;
+            text-align: center;
+            font-size: 1.1rem;
+            color: #555;
+        }
+        /* Кнопки без движения */
+        .btn-dashboard {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .btn-dashboard:hover {
+            background-color: #0056b3;
+            /* Нет трансформации */
+        }
+        .quick-actions {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid #eee;
+        }
+        .quick-actions h3 {
+            margin-bottom: 25px;
+            color: #444;
+        }
+        .quick-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .btn-quick {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #6c757d;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: background-color 0.2s ease;
+        }
+        .btn-quick:hover {
+            background-color: #545b62;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero-section">
+        <h1>⚙️ Система управления фурнитурой</h1>
+        <p>Комплексное решение для управления категориями, мебелью и поставщиками</p>
+    </div>
+
+    <!-- Быстрая статистика (опционально, если передаются данные) -->
+    <div class="stats-info" th:if="${totalCategories} or ${totalFurniture} or ${totalSuppliers}">
+        <span th:if="${totalCategories}">Категорий: <strong th:text="${totalCategories}"></strong> | </span>
+        <span th:if="${totalFurniture}">Мебели: <strong th:text="${totalFurniture}"></strong> | </span>
+        <span th:if="${totalSuppliers}">Поставщиков: <strong th:text="${totalSuppliers}"></strong></span>
+    </div>
+
+    <div class="dashboard-cards">
+        <!-- Карточка категорий -->
+        <div class="dashboard-card">
+            <div class="card-icon">🗂️</div>
+            <h3 class="card-title">Категории мебели</h3>
+            <p class="card-description">Управляйте категориями и типами мебели. Создавайте, редактируйте и удаляйте категории.</p>
+            <a th:href="@{/categories}" class="btn-dashboard">Перейти к категориям</a>
+        </div>
+
+        <!-- Карточка мебели -->
+        <div class="dashboard-card">
+            <div class="card-icon">🪑</div>
+            <h3 class="card-title">Каталог мебели</h3>
+            <p class="card-description">Управляйте всей мебелью в каталоге. Добавляйте новые позиции, устанавливайте характеристики.</p>
+            <a th:href="@{/furniture}" class="btn-dashboard">Перейти к мебели</a>
+        </div>
+
+        <!-- Карточка поставщиков -->
+        <div class="dashboard-card">
+            <div class="card-icon">🚛</div>
+            <h3 class="card-title">Поставщики</h3>
+            <p class="card-description">Управляйте поставщиками мебели. Контактная информация, сроки доставки и связанная мебель.</p>
+            <a th:href="@{/suppliers}" class="btn-dashboard">Перейти к поставщикам</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
