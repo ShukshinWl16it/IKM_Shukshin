@@ -25,10 +25,8 @@ import java.util.List;
  * <p>
  * <strong>Бизнес-значение:</strong>
  * <ul>
- *   <li>Учет сроков поставки для планирования продаж</li>
- *   <li>Хранение контактной информации для экстренной связи</li>
- *   <li>Анализ надежности поставщиков по истории поставок</li>
- *   <li>Управление альтернативными поставщиками для critical товаров</li>
+ *   <li>Хранение контактной информации</li>
+ *   <li>Управление альтернативными поставщиками</li>
  * </ul>
  * </p>
  */
@@ -61,9 +59,6 @@ public class SupplierController {
      * Используется отделом закупок для:
      * <ul>
      *   <li>Анализа базы поставщиков</li>
-     *   <li>Планирования переговоров о условиях поставки</li>
-     *   <li>Оценки зависимости от ключевых поставщиков</li>
-     *   <li>Подготовки отчетов для руководства</li>
      * </ul>
      * </p>
      *
@@ -84,8 +79,7 @@ public class SupplierController {
      * Поддерживает два типа поиска:
      * <ul>
      *   <li><strong>По названию поставщика</strong> - быстрый поиск конкретного поставщика</li>
-     *   <li><strong>По названию товара</strong> - поиск всех поставщиков конкретного товара,
-     *       что критически важно при смене поставщика или поиске альтернатив</li>
+     *   <li><strong>По названию товара</strong> - поиск всех поставщиков конкретного товара</li>
      * </ul>
      * </p>
      *
@@ -127,11 +121,10 @@ public class SupplierController {
      * <p>
      * Отображает полную информацию о поставщике, включая:
      * <ul>
-     *   <li>Контактный телефон для экстренной связи</li>
+     *   <li>Контактный телефон </li>
      *   <li>Срок поставки для планирования заказов</li>
-     *   <li>Поставляемый товар для проверки ассортимента</li>
+     *   <li>Поставляемый товар</li>
      * </ul>
-     * Используется менеджерами по закупкам при работе с поставщиками.
      * </p>
      *
      * @param id идентификатор поставщика
@@ -155,8 +148,7 @@ public class SupplierController {
      * <p>
      * Используется при:
      * <ul>
-     *   <li>Начале работы с новым поставщиком</li>
-     *   <li>Добавлении альтернативного поставщика для существующего товара</li>
+     *   <li>Добавлении альтернативного поставщика</li>
      *   <li>Регистрации поставщика для нового товара</li>
      * </ul>
      * Загружает список всех товаров для привязки поставщика.
@@ -182,7 +174,6 @@ public class SupplierController {
      *   <li>Валидация телефонного номера в российском формате</li>
      *   <li>Проверка минимального срока поставки (не менее 1 дня)</li>
      * </ol>
-     * Телефон проверяется особо тщательно - это критический канал связи.
      * </p>
      *
      * @param supplier данные нового поставщика
@@ -210,11 +201,11 @@ public class SupplierController {
             return "supplier/supplier-form";
         }
 
-        // Проверка телефона (более гибкая)
+        // проверка телефона
         if (supplier.getContactPhone() != null && !supplier.getContactPhone().isEmpty()) {
-            // Убираем все нецифровые символы кроме +
+            // убираем все нецифровые символы кроме +
             String phone = supplier.getContactPhone().replaceAll("[^0-9+]", "");
-            // Проверяем российский формат для надежности связи
+            // проверяем российский формат
             if (!phone.matches("^\\+?[78]\\d{10}$")) {
                 result.rejectValue("contactPhone", "error.supplier",
                         "Некорректный формат телефона. Пример: +79991234567 или 89991234567");
@@ -222,7 +213,7 @@ public class SupplierController {
             }
         }
 
-        // Находим мебель для установки связи
+        // находим мебель для установки связи
         Furniture furniture = furnitureService.getFurnitureById(furnitureId);
         if (furniture == null) {
             result.rejectValue("furniture", "error.supplier", "Мебель не найдена");
@@ -298,7 +289,7 @@ public class SupplierController {
             supplier.setId(id);
             return "supplier/supplier-form";
         }
-        // Проверка телефона
+        // проверка телефона
         if (supplier.getContactPhone() != null && !supplier.getContactPhone().isEmpty()) {
             String phone = supplier.getContactPhone().replaceAll("[^0-9+]", "");
             if (!phone.matches("^\\+?[78]\\d{10}$")) {
@@ -308,7 +299,7 @@ public class SupplierController {
             }
         }
 
-        // Находим мебель для обновления связи
+        // находим мебель для обновления связи
         Furniture furniture = furnitureService.getFurnitureById(furnitureId);
         if (furniture == null) {
             result.rejectValue("furniture", "error.supplier", "Мебель не найдена");
